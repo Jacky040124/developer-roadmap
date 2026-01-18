@@ -39,6 +39,9 @@ export async function httpCall<ResponseType = AppResponse>(
   url: string,
   options?: HttpOptionsType,
 ): Promise<ApiReturn<ResponseType>> {
+  // NOTE: This constructs the full API URL. In local development, if PUBLIC_API_URL
+  // points to production (api.roadmap.sh), CORS errors will occur because the production
+  // API doesn't allow requests from localhost origins.
   const fullUrl = url.startsWith('http')
     ? url
     : `${import.meta.env.PUBLIC_API_URL}${url}`;
